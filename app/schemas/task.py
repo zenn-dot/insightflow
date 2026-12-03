@@ -1,21 +1,26 @@
+from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, Field
-from datetime import datetime
+
+
+TaskStatus = Literal["todo", "in_progress", "done"]
+TaskPriority = Literal["low", "medium", "high"]
 
 
 class TaskCreate(BaseModel):
     title: str = Field(min_length=2, max_length=150)
     description: str | None = None
-    priority: str = "medium"
+    priority: TaskPriority = "medium"
     due_date: datetime | None = None
     project_id: int
 
 
 class TaskUpdate(BaseModel):
-    title: str | None = None
+    title: str | None = Field(default=None, min_length=2, max_length=150)
     description: str | None = None
-    status: str | None = None
-    priority: str | None = None
+    status: TaskStatus | None = None
+    priority: TaskPriority | None = None
     due_date: datetime | None = None
 
 
