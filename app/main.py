@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from app.routers import projects
 from app.core.config import settings
 from app.routers import tasks
-from app.routers import auth
+
 
 app = FastAPI(
     title=settings.APP_NAME,
